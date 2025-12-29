@@ -4,20 +4,11 @@ import org.example.interfaces.MagicAttacker;
 
 public class Mage extends Character implements MagicAttacker {
 
-    private int baseDamage;
     private int manaPoints;
 
-    public Mage(String name, int lifePoints, int level, int baseDamage, int manaPoints) {
-        super(name, lifePoints, level);
+    public Mage(String name, int baseDamage, int lifePoints, int level, int manaPoints) {
+        super(name, baseDamage, lifePoints, level);
         this.manaPoints = manaPoints;
-    }
-
-    public int getBaseDamage() {
-        return baseDamage;
-    }
-
-    public void setBaseDamage(int baseDamage) {
-        this.baseDamage = baseDamage;
     }
 
     public int getManaPoints() {
@@ -37,7 +28,7 @@ public class Mage extends Character implements MagicAttacker {
         if(manaPoints < 0) {
             System.out.println("Insufficient mana.");
         } else {
-            target.takeDamage(this.baseDamage);
+            target.takeDamage(this.getBaseDamage());
             this.manaPoints -= 1;
         }
     }

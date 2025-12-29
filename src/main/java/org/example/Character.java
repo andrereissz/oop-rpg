@@ -2,11 +2,13 @@ package org.example;
 
 public abstract class Character {
     private String name;
+    private int baseDamage;
     private int lifePoints;
     private int level;
 
-    public Character (String name, int lifePoints, int level) {
+    public Character (String name, int baseDamage, int lifePoints, int level) {
         this.name = name;
+        this.baseDamage = baseDamage;
         this.lifePoints = lifePoints;
         this.level = level;
     }
@@ -17,6 +19,14 @@ public abstract class Character {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getBaseDamage() {
+        return baseDamage;
+    }
+
+    public void setBaseDamage(int baseDamage) {
+        this.baseDamage = baseDamage;
     }
 
     public int getLifePoints() {

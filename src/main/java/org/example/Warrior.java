@@ -4,20 +4,10 @@ import org.example.interfaces.MeleeAttacker;
 
 public class Warrior extends Character implements MeleeAttacker {
 
-    private int baseDamage;
     private Weapon weapon;
 
-    public Warrior(String name, int lifePoints, int level, int baseDamage) {
-        super(name, lifePoints, level);
-        this.baseDamage = baseDamage;
-    }
-
-    public int getBaseDamage() {
-        return baseDamage;
-    }
-
-    public void setBaseDamage(int baseDamage) {
-        this.baseDamage = baseDamage;
+    public Warrior(String name, int baseDamage, int lifePoints, int level) {
+        super(name, baseDamage, lifePoints, level);
     }
 
     public Weapon getWeapon() {
@@ -36,10 +26,10 @@ public class Warrior extends Character implements MeleeAttacker {
     public void attackWithWeapon(Character target) {
         if (this.weapon != null) {
             System.out.println(this.getName() + " attacks " + target.getName() + " using a " + this.weapon.getName());
-            target.takeDamage(this.baseDamage + this.weapon.getDamage());
+            target.takeDamage(this.getBaseDamage() + this.weapon.getDamage());
         } else {
             System.out.println(this.getName() + " attacks " + target.getName() + " using it's bare hands");
-            target.takeDamage(this.baseDamage);
+            target.takeDamage(this.getBaseDamage());
         }
     }
 }
