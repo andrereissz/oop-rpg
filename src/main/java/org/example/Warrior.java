@@ -1,0 +1,39 @@
+package org.example;
+
+import org.example.interfaces.MeleeAttacker;
+
+public class Warrior extends Character implements MeleeAttacker {
+
+    private int baseDamage;
+    private Weapon weapon;
+
+    public Warrior(String name, int lifePoints, int level, int baseDamage) {
+        super(name, lifePoints, level);
+        this.baseDamage = baseDamage;
+    }
+
+    public int getBaseDamage() {
+        return baseDamage;
+    }
+
+    public void setBaseDamage(int baseDamage) {
+        this.baseDamage = baseDamage;
+    }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
+    public void setWeapon(Weapon weapon) {
+        this.weapon = weapon;
+    }
+
+    @Override
+    public void attackWithWeapon(Character target) {
+        if (this.weapon != null) {
+            target.takeDamage(target.getLifePoints() - (this.baseDamage + this.weapon.getDamage()));
+        } else {
+            target.takeDamage(target.getLifePoints() - this.baseDamage);
+        }
+    }
+}
