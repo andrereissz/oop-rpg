@@ -1,10 +1,10 @@
 package org.example;
 
 public class Weapon {
-    private int damage;
     private String name;
+    private int damage;
 
-    public Weapon(int damage, String name) {
+    public Weapon(String name, int damage) {
         this.damage = damage;
         this.name = name;
     }

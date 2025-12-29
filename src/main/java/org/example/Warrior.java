@@ -31,9 +31,11 @@ public class Warrior extends Character implements MeleeAttacker {
     @Override
     public void attackWithWeapon(Character target) {
         if (this.weapon != null) {
-            target.takeDamage(target.getLifePoints() - (this.baseDamage + this.weapon.getDamage()));
+            System.out.println(this.getName() + " attacks " + target.getName() + " using a " + this.weapon.getName());
+            target.takeDamage(this.baseDamage + this.weapon.getDamage());
         } else {
-            target.takeDamage(target.getLifePoints() - this.baseDamage);
+            System.out.println(this.getName() + " attacks " + target.getName() + " using it's bare hands");
+            target.takeDamage(this.baseDamage);
         }
     }
 }
