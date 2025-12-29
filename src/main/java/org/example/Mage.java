@@ -2,32 +2,43 @@ package org.example;
 
 import org.example.interfaces.MagicAttacker;
 
-import java.util.HashMap;
-
 public class Mage extends Character implements MagicAttacker {
 
-    private HashMap<String, Integer> skills;
+    private int baseDamage;
+    private int manaPoints;
 
-    public Mage(String name, int lifePoints, int level) {
+    public Mage(String name, int lifePoints, int level, int baseDamage, int manaPoints) {
         super(name, lifePoints, level);
-        this.skills = new HashMap<String, Integer>();
+        this.manaPoints = manaPoints;
     }
 
-    public HashMap<String, Integer> getSkills() {
-        return skills;
+    public int getBaseDamage() {
+        return baseDamage;
     }
 
-    public void learnSkill(String skillName, int skillDamage) {
-        this.skills.put(skillName, skillDamage);
+    public void setBaseDamage(int baseDamage) {
+        this.baseDamage = baseDamage;
+    }
+
+    public int getManaPoints() {
+        return manaPoints;
+    }
+
+    public void setManaPoints(int manaPoints) {
+        this.manaPoints = manaPoints;
+    }
+
+    public void attack(Character target) {
+        this.attackWithMagic(target);
     }
 
     @Override
-    public void attackWithMagic(Character target, String skillName) {
-        if(!this.skills.containsKey(skillName)) {
-            System.out.println("This character does not know how to cast " + skillName);
+    public void attackWithMagic(Character target) {
+        if(manaPoints < 0) {
+            System.out.println("Insufficient mana.");
         } else {
-            int skillDamage = this.skills.get(skillName);
-            target.takeDamage(skillDamage);
+            target.takeDamage(this.baseDamage);
+            this.manaPoints -= 1;
         }
     }
 }

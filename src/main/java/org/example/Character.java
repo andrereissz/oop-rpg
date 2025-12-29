@@ -35,7 +35,9 @@ public abstract class Character {
         this.level = level;
     }
 
-    public void takeDamage(int damage) {
+    public abstract void attack(Character target);
+
+    public final void takeDamage(int damage) {
         this.lifePoints -= damage;
         if(this.lifePoints <= 0) {
             System.out.println(this.name + " has been defeated.");

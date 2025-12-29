@@ -28,6 +28,10 @@ public class Warrior extends Character implements MeleeAttacker {
         this.weapon = weapon;
     }
 
+    public void attack(Character target) {
+        this.attackWithWeapon(target);
+    }
+
     @Override
     public void attackWithWeapon(Character target) {
         if (this.weapon != null) {
